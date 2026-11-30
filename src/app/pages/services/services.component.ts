@@ -18,19 +18,19 @@ export class ServicesComponent {
 
   addOns: { description: string; price: number }[] = [];
   services = [
-    "Open Source",
     "3D Printing",
-    "Hardware",
-    "Software",
-    "WebDev",
-    "Recycling",
-    "Resale",
-    "Training",
     "AI Help",
+    "Hardware",
+    "Open Source",
+    "Recycling",
     "Rentals",
+    "Resale",
+    "Software",
+    "Training",
+    "WebDev",
     "Other"
   ];
-  activeTab: string = 'Open Source';
+  activeTab: string = '3D Printing';
 
   get filteredPackages(): ItService[] {
     return this.packages.filter(pkg => pkg.service === this.activeTab);
