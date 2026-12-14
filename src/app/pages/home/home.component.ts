@@ -1,7 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
-import { LatestArticlesComponent } from './latest-articles/latest-articles.component';
 import { ProfileService } from 'src/app/services/profile.service';
 import { PROFILE_DATA } from 'src/app/services/profile.data';
 import { BlogService } from 'src/app/services/blog.service';
@@ -46,7 +45,7 @@ const DEFAULT_FEATURED_OPS = [
 
 @Component({
   selector: 'app-home',
-  imports: [CommonModule, RouterModule, LatestArticlesComponent, AiDiagnosticComponent, PrintLabComponent],
+  imports: [CommonModule, RouterModule, AiDiagnosticComponent, PrintLabComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
