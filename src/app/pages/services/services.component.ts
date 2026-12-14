@@ -20,6 +20,7 @@ export class ServicesComponent {
   services = [
     "3D Printing",
     "AI Help",
+    "Daily Help",
     "Hardware",
     "Open Source",
     "Recycling",
@@ -129,7 +130,7 @@ export class ServicesComponent {
         details3: 'Remote and on-site assistance options.',
         imageSample: 'assets/services/webdev10.webp',
         icon: 'fas fa-headset',
-        service: 'Training',
+        service: 'Daily Help',
         price: 399
       },
       {
@@ -162,7 +163,7 @@ export class ServicesComponent {
         details3: 'Ongoing guidance and advisory services.',
         imageSample: 'assets/services/webdev13.webp',
         icon: 'fas fa-lightbulb',
-        service: 'Training',
+        service: 'Daily Help',
         price: 399
       },
 
@@ -207,7 +208,7 @@ export class ServicesComponent {
         details3: 'Hands-on learning and practical applications.',
         imageSample: 'assets/services/webdev04.webp',
         icon: 'fas fa-chalkboard-teacher',
-        service: 'Training',
+        service: 'Daily Help',
         price: 399
       },
       {
@@ -431,15 +432,76 @@ export class ServicesComponent {
         price: 120
       },
       {
-        id: 37, title: 'Microsoft Office Mastery',
-        description: 'Learn the ins and outs of Word, Excel, and PowerPoint.',
-        details1: 'Creating professional documents.',
-        details2: 'Advanced Excel formulas.',
-        details3: 'Effective presentations.',
+        id: 63, title: 'Intro to GitHub',
+        description: 'A hands-on 3-hour crash course to get you comfortable with Git and GitHub—stop losing code or juggling "final_v3" folders.',
+        details1: 'Setting up repositories, commits, and pushing your code.',
+        details2: 'Understanding branches, pull requests, and collaboration.',
+        details3: 'Free hosting tips with GitHub Pages and project backups.',
         imageSample: 'assets/services/webdev04.webp',
-        icon: 'fab fa-microsoft',
+        icon: 'fab fa-github',
         service: 'Training',
-        price: 129
+        price: 99,
+        rateType: '3 Hours'
+      },
+      {
+        id: 64, title: 'Intro to WebDev (HTML, CSS, JavaScript)',
+        description: 'Learn the core building blocks of the web in 3 practical hours and build your first interactive webpage from scratch.',
+        details1: 'Structuring clean, modern pages with HTML5.',
+        details2: 'Styling layouts, colors, and responsive designs with CSS.',
+        details3: 'Adding real interactivity and logic with JavaScript.',
+        imageSample: 'assets/services/webdev01.webp',
+        icon: 'fas fa-code',
+        service: 'Training',
+        price: 99,
+        rateType: '3 Hours'
+      },
+      {
+        id: 65, title: 'Intro to Angular',
+        description: 'Get up and running with Angular in 3 hands-on hours—learn how modern single-page web apps are structured and built.',
+        details1: 'Components, templates, data binding, and routing basics.',
+        details2: 'Working with services, TypeScript, and reusable UI blocks.',
+        details3: 'Building and running your own starter Angular project.',
+        imageSample: 'assets/services/webdev02.webp',
+        icon: 'fab fa-angular',
+        service: 'Training',
+        price: 99,
+        rateType: '3 Hours'
+      },
+      {
+        id: 66, title: 'Intro to Node.js & APIs',
+        description: 'Step into backend development with a 3-hour practical intro to Node.js, Express, and building your own REST APIs.',
+        details1: 'Running JavaScript on the server with Node.js and npm.',
+        details2: 'Creating REST API endpoints (GET, POST, JSON responses).',
+        details3: 'Connecting your frontend to a live backend API.',
+        imageSample: 'assets/services/webdev03.webp',
+        icon: 'fab fa-node-js',
+        service: 'Training',
+        price: 99,
+        rateType: '3 Hours'
+      },
+      {
+        id: 67, title: 'Intro to Linux',
+        description: 'Curious about ditching Windows or reviving an older PC? Spend 3 hours getting comfortable with Linux—zero intimidation.',
+        details1: 'Choosing and installing a beginner-friendly distro like Linux Mint.',
+        details2: 'Navigating the desktop, installing apps, and daily workflow tips.',
+        details3: 'Essential terminal basics so you actually understand what\'s going on.',
+        imageSample: 'assets/services/webdev06.webp',
+        icon: 'fab fa-linux',
+        service: 'Training',
+        price: 99,
+        rateType: '3 Hours'
+      },
+      {
+        id: 68, title: 'Intro to Open Source & Top 5 Free Apps',
+        description: 'Stop paying monthly rent for software. In 3 hours, discover open source and master the top 5 free programs that replace paid apps.',
+        details1: 'What open source is and why free software can beat paid tools.',
+        details2: 'Hands-on walkthrough of the top 5 free apps replacing paid subscriptions.',
+        details3: 'Installing, setting up, and migrating your files so you save big every year.',
+        imageSample: 'assets/services/webdev08.webp',
+        icon: 'fas fa-unlock-keyhole',
+        service: 'Training',
+        price: 99,
+        rateType: '3 Hours'
       },
       {
         id: 38, title: 'Cybersecurity Awareness',
