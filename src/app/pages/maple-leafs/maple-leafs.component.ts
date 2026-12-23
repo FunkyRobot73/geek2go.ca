@@ -117,7 +117,7 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
 
   readonly simMessages = [
     'Initializing quantum playoff matrix...',
-    'Running 10,000 Monte Carlo series & xG models...',
+    'Running Monte Carlo series & xG models...',
     'Calibrating post-1967 curse coefficients...',
     'Finalizing Stanley Cup Final probability...'
   ];
@@ -307,6 +307,7 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
       `${pick.name} blinked right as a dump-in crossed the red line in Game 4.`,
       `${pick.name} ate too many sausages before warmups and couldn't drop into the butterfly.`,
       `${pick.name} skated to the wrong bench during a delayed penalty.`,
+      `The zamboni driver played in net for us and he didn't do that well.`,
     ];
 
     const pool =
@@ -328,6 +329,7 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
     this.simProgress = 0;
     this.simStepIndex = 0;
     this.simSamples = 0;
+    this.simLossCount = Math.floor(Math.random() * (9998 - 9800 + 1)) + 9800;
     this.simExcuse = '';
 
     const totalTicks = 70; // 7.0 seconds at 100ms
@@ -335,7 +337,7 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
     this.simTimer = setInterval(() => {
       tick++;
       this.simProgress = Math.min(100, Math.round((tick / totalTicks) * 100));
-      this.simSamples = Math.min(10000, Math.round((tick / totalTicks) * 10000));
+      this.simSamples = Math.min(this.simLossCount, Math.round((tick / totalTicks) * this.simLossCount));
       this.simStepIndex = Math.min(
         this.simMessages.length - 1,
         Math.floor((tick / totalTicks) * this.simMessages.length)
@@ -344,8 +346,7 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
       if (tick >= totalTicks) {
         this.clearSimTimer();
         this.simProgress = 100;
-        this.simSamples = 10000;
-        this.simLossCount = Math.floor(Math.random() * (9998 - 9800 + 1)) + 9800;
+        this.simSamples = this.simLossCount;
         this.simExcuse = this.generateSimExcuse(seasonSnapshot);
         this.simState = 'done';
       }
