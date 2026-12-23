@@ -1,0 +1,473 @@
+<div class="leafs-page container-fluid py-4 px-3 px-md-4">
+
+  <!-- HERO BANNER -->
+  <section class="leafs-hero mb-4">
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <i class="fa-solid fa-leaf me-2"></i>TORONTO MAPLE LEAFS ARCHIVE
+      </div>
+      <h1 class="hero-title">Toronto Maple Leafs Since '67</h1>
+      <p class="hero-subtitle">
+        Every season since the 1967 Stanley Cup — overall NHL finish, playoff fate, who eliminated Toronto, and the core roster (10+ games played).
+      </p>
+
+      <div class="hero-stats" *ngIf="!loading && !error">
+        <div class="stat-pill">
+          <span class="stat-value">{{ yearsSinceCup }}</span>
+          <span class="stat-label">Years Since '67</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">{{ seasons.length }}</span>
+          <span class="stat-label">Seasons Listed</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">{{ playoffAppearances }}</span>
+          <span class="stat-label">Made Playoffs</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-value">{{ missedPlayoffsCount }}</span>
+          <span class="stat-label">Missed Playoffs</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOADING / ERROR -->
+  <div *ngIf="loading" class="state-card text-center py-5">
+    <div class="spinner-border text-primary mb-3" role="status"></div>
+    <p class="mb-0 text-muted">Loading Maple Leafs history since 1967...</p>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <ng-container *ngIf="!loading && !error">
+
+    <!-- CONTROLS: SEARCH, ERA TABS, PLAYOFF FILTER, SEASON PICKER -->
+    <section class="controls-panel mb-4">
+      <div class="row g-3 align-items-center">
+        <div class="col-12 col-lg-5">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input
+              type="text"
+              class="form-control search-input"
+              placeholder="Search any player or # (e.g. Sundin, Gilmour, 93)..."
+              [(ngModel)]="searchQuery"
+            />
+            <button
+              *ngIf="searchQuery"
+              type="button"
+              class="btn-clear"
+              (click)="searchQuery = ''"
+              aria-label="Clear search"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="btn-group w-100" role="group" aria-label="Playoff filter">
+            <button
+              type="button"
+              class="btn btn-filter"
+              [class.active]="playoffFilter === 'all'"
+              (click)="playoffFilter = 'all'; selectEra(selectedEra)"
+            >All</button>
+            <button
+              type="button"
+              class="btn btn-filter"
+              [class.active]="playoffFilter === 'made'"
+              (click)="playoffFilter = 'made'; selectEra(selectedEra)"
+            >Playoffs</button>
+            <button
+              type="button"
+              class="btn btn-filter"
+              [class.active]="playoffFilter === 'missed'"
+              (click)="playoffFilter = 'missed'; selectEra(selectedEra)"
+            >Missed</button>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="d-flex gap-2 align-items-center">
+            <button
+              type="button"
+              class="btn btn-nav-step"
+              [disabled]="!canStep(1)"
+              (click)="stepSeason(1)"
+              title="Previous (older) season"
+            >
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <select
+              class="form-select season-select"
+              [ngModel]="selectedSeason"
+              (ngModelChange)="selectSeason($event)"
+            >
+              <option *ngFor="let s of filteredSeasons" [ngValue]="s">
+                {{ s.label }} — {{ s.overallRank ? formatOrdinal(s.overallRank) + ' Overall' : s.playoffStatus }}
+              </option>
+            </select>
+            <button
+              type="button"
+              class="btn btn-nav-step"
+              [disabled]="!canStep(-1)"
+              (click)="stepSeason(-1)"
+              title="Next (newer) season"
+            >
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ERA TABS -->
+      <div class="era-tabs mt-3">
+        <button
+          *ngFor="let era of eras"
+          type="button"
+          class="era-pill"
+          [class.active]="selectedEra === era.id"
+          (click)="selectEra(era.id)"
+        >
+          {{ era.label }}
+        </button>
+      </div>
+    </section>
+
+    <!-- PLAYER SEARCH RESULTS (WHEN SEARCHING) -->
+    <section *ngIf="isSearching" class="search-results-panel mb-4">
+      <div class="panel-header d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">
+          <i class="fa-solid fa-user-check me-2 text-leafs"></i>
+          Search Results for "{{ searchQuery }}" ({{ playerSearchMatches.length }})
+        </h2>
+      </div>
+
+      <div *ngIf="playerSearchMatches.length === 0" class="text-muted py-3">
+        No Maple Leafs players with 10+ games played matched "{{ searchQuery }}".
+      </div>
+
+      <div *ngIf="playerSearchMatches.length > 0" class="table-responsive">
+        <table class="table leafs-table align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th>#</th>
+              <th>Player</th>
+              <th>Pos</th>
+              <th>GP</th>
+              <th>Stats</th>
+              <th>Playoffs</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let m of playerSearchMatches">
+              <td class="fw-semibold">{{ m.season.label }}</td>
+              <td><span class="jersey-badge">{{ m.number ?? '—' }}</span></td>
+              <td class="fw-semibold">{{ m.name }}</td>
+              <td>{{ m.pos }}</td>
+              <td>{{ m.gp }}</td>
+              <td class="text-muted">{{ m.summary }}</td>
+              <td>
+                <span class="status-dot" [class.made]="m.season.madePlayoffs" [class.missed]="!m.season.madePlayoffs"></span>
+                {{ m.season.madePlayoffs ? m.season.eliminatedRound : 'Missed' }}
+              </td>
+              <td class="text-end">
+                <button type="button" class="btn btn-sm btn-leafs-outline" (click)="jumpToSeason(m.season)">
+                  View Roster
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SELECTED SEASON SPOTLIGHT -->
+    <section *ngIf="selectedSeason as s" class="season-spotlight mb-5">
+      <div class="spotlight-header d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+          <span class="season-eyebrow">SEASON REPORT</span>
+          <h2 class="season-title mb-1">{{ s.label }} Toronto Maple Leafs</h2>
+          <div class="season-record" *ngIf="s.record">
+            <span>Record: <strong>{{ formatRecord(s) }}</strong></span>
+            <span class="sep">•</span>
+            <span><strong>{{ s.record.pts }}</strong> PTS</span>
+            <span class="sep">•</span>
+            <span>{{ s.record.gp }} GP ({{ s.record.gf }} GF / {{ s.record.ga }} GA)</span>
+          </div>
+        </div>
+        <div class="core-count-badge" *ngIf="!s.isLockout">
+          <span>{{ s.forwards.length + s.defensemen.length + s.goalies.length }}</span> Core Players (10+ GP)
+        </div>
+      </div>
+
+      <!-- PROMINENT 3-CARD OUTCOME BANNER -->
+      <div class="row g-3 mb-4">
+        <!-- 1. PLACE FINISHED OVERALL -->
+        <div class="col-12 col-md-4">
+          <div class="outcome-card rank-card h-100">
+            <div class="outcome-label">
+              <i class="fa-solid fa-ranking-star me-2"></i>Overall NHL Finish
+            </div>
+            <div class="outcome-value" *ngIf="s.overallRank; else noRank">
+              {{ formatOrdinal(s.overallRank) }}
+              <span class="outcome-sub">of {{ s.totalTeams }} teams</span>
+            </div>
+            <ng-template #noRank>
+              <div class="outcome-value">{{ s.isLockout ? 'N/A' : '—' }}</div>
+            </ng-template>
+            <div class="outcome-detail" *ngIf="s.divisionName || s.conferenceName">
+              <span *ngIf="s.divisionName">{{ formatOrdinal(s.divisionRank) }} in {{ s.divisionName }}</span>
+              <span *ngIf="s.divisionName && s.conferenceName"> • </span>
+              <span *ngIf="s.conferenceName">{{ formatOrdinal(s.conferenceRank) }} in {{ s.conferenceName }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. PLAYOFF QUALIFICATION -->
+        <div class="col-12 col-md-4">
+          <div
+            class="outcome-card h-100"
+            [class.playoff-made]="s.madePlayoffs"
+            [class.playoff-missed]="!s.madePlayoffs && !s.isLockout && !s.isCurrent"
+          >
+            <div class="outcome-label">
+              <i class="fa-solid fa-trophy me-2"></i>Playoffs
+            </div>
+            <div class="outcome-value">
+              <ng-container *ngIf="s.isLockout">Season Cancelled</ng-container>
+              <ng-container *ngIf="s.isCurrent">Season In Progress</ng-container>
+              <ng-container *ngIf="!s.isLockout && !s.isCurrent">
+                {{ s.madePlayoffs ? 'Made Playoffs' : 'Missed Playoffs' }}
+              </ng-container>
+            </div>
+            <div class="outcome-detail" *ngIf="s.madePlayoffs && s.seriesLog.length">
+              Played {{ s.seriesLog.length }} playoff {{ s.seriesLog.length === 1 ? 'series' : 'series' }}
+            </div>
+            <div class="outcome-detail" *ngIf="!s.madePlayoffs && !s.isLockout && !s.isCurrent">
+              Did not qualify for the Stanley Cup Playoffs
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. ELIMINATED WHEN & BY WHO -->
+        <div class="col-12 col-md-4">
+          <div class="outcome-card elim-card h-100" [class.has-elim]="s.eliminatedBy">
+            <div class="outcome-label">
+              <i class="fa-solid fa-shield-halved me-2"></i>Elimination
+            </div>
+            <ng-container *ngIf="s.eliminatedBy; else noElim">
+              <div class="outcome-value">{{ s.eliminatedRound }}</div>
+              <div class="outcome-detail elim-opponent">
+                Eliminated by <strong>{{ s.eliminatedBy }}</strong>
+                <span class="series-score-pill ms-1" *ngIf="s.seriesScore">({{ s.seriesScore }})</span>
+              </div>
+            </ng-container>
+            <ng-template #noElim>
+              <div class="outcome-value muted-val">
+                {{ s.isLockout ? 'NHL Lockout' : s.isCurrent ? 'TBD' : '—' }}
+              </div>
+              <div class="outcome-detail">
+                {{ s.isLockout ? 'No games played in 2004-05' : s.isCurrent ? 'Regular season underway' : 'No playoff games played' }}
+              </div>
+            </ng-template>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAYOFF SERIES TRAIL -->
+      <div class="series-trail mb-4" *ngIf="s.seriesLog.length > 0">
+        <span class="trail-title"><i class="fa-solid fa-diagram-project me-2"></i>Playoff Run:</span>
+        <div class="trail-items">
+          <div *ngFor="let ser of s.seriesLog" class="trail-chip" [class.won]="ser.won" [class.lost]="!ser.won">
+            <i class="fa-solid" [class.fa-check]="ser.won" [class.fa-xmark]="!ser.won"></i>
+            <span class="round-name">{{ ser.round }}:</span>
+            <span>{{ ser.won ? 'Defeated' : 'Lost to' }} <strong>{{ ser.opponent }}</strong> ({{ ser.torWins }}–{{ ser.oppWins }})</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOCKOUT NOTICE -->
+      <div *ngIf="s.isLockout" class="alert alert-secondary text-center py-4">
+        <i class="fa-solid fa-ban fa-2x mb-2 d-block"></i>
+        The 2004–05 NHL season was cancelled due to the league-wide lockout. No roster or standings exist.
+      </div>
+
+      <!-- ROSTER TABLES -->
+      <ng-container *ngIf="!s.isLockout">
+        <!-- FORWARDS -->
+        <div class="roster-section mb-4">
+          <h3 class="roster-heading">
+            <i class="fa-solid fa-hockey-puck me-2"></i>Forwards
+            <span class="count-pill">{{ s.forwards.length }}</span>
+          </h3>
+          <div class="table-responsive">
+            <table class="table leafs-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th style="width: 64px;">#</th>
+                  <th>Player</th>
+                  <th>Position</th>
+                  <th class="text-end">GP</th>
+                  <th class="text-end">G</th>
+                  <th class="text-end">A</th>
+                  <th class="text-end">PTS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of s.forwards">
+                  <td><span class="jersey-badge">{{ p.number ?? '—' }}</span></td>
+                  <td class="fw-semibold">{{ p.name }}</td>
+                  <td class="text-muted">{{ formatPosition(p.pos) }}</td>
+                  <td class="text-end">{{ p.gp }}</td>
+                  <td class="text-end">{{ p.g }}</td>
+                  <td class="text-end">{{ p.a }}</td>
+                  <td class="text-end fw-bold">{{ p.pts }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- DEFENSEMEN -->
+        <div class="roster-section mb-4">
+          <h3 class="roster-heading">
+            <i class="fa-solid fa-shield me-2"></i>Defensemen
+            <span class="count-pill">{{ s.defensemen.length }}</span>
+          </h3>
+          <div class="table-responsive">
+            <table class="table leafs-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th style="width: 64px;">#</th>
+                  <th>Player</th>
+                  <th>Position</th>
+                  <th class="text-end">GP</th>
+                  <th class="text-end">G</th>
+                  <th class="text-end">A</th>
+                  <th class="text-end">PTS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of s.defensemen">
+                  <td><span class="jersey-badge">{{ p.number ?? '—' }}</span></td>
+                  <td class="fw-semibold">{{ p.name }}</td>
+                  <td class="text-muted">{{ formatPosition(p.pos) }}</td>
+                  <td class="text-end">{{ p.gp }}</td>
+                  <td class="text-end">{{ p.g }}</td>
+                  <td class="text-end">{{ p.a }}</td>
+                  <td class="text-end fw-bold">{{ p.pts }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- GOALIES -->
+        <div class="roster-section">
+          <h3 class="roster-heading">
+            <i class="fa-solid fa-mitten me-2"></i>Goalies
+            <span class="count-pill">{{ s.goalies.length }}</span>
+          </h3>
+          <div class="table-responsive">
+            <table class="table leafs-table align-middle mb-0">
+              <thead>
+                <tr>
+                  <th style="width: 64px;">#</th>
+                  <th>Player</th>
+                  <th class="text-end">GP</th>
+                  <th class="text-end">W</th>
+                  <th class="text-end">L</th>
+                  <th class="text-end">T/OTL</th>
+                  <th class="text-end">GAA</th>
+                  <th class="text-end">SV%</th>
+                  <th class="text-end">SO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let g of s.goalies">
+                  <td><span class="jersey-badge">{{ g.number ?? '—' }}</span></td>
+                  <td class="fw-semibold">{{ g.name }}</td>
+                  <td class="text-end">{{ g.gp }}</td>
+                  <td class="text-end fw-bold">{{ g.w }}</td>
+                  <td class="text-end">{{ g.l }}</td>
+                  <td class="text-end">{{ g.otl }}</td>
+                  <td class="text-end">{{ g.gaa !== null ? g.gaa.toFixed(2) : '—' }}</td>
+                  <td class="text-end">{{ g.svPct !== null ? g.svPct.toFixed(3) : '—' }}</td>
+                  <td class="text-end">{{ g.so }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </ng-container>
+    </section>
+
+    <!-- ALL SEASONS AT A GLANCE -->
+    <section class="all-seasons-panel">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">
+          <i class="fa-solid fa-calendar-days me-2 text-leafs"></i>
+          All Seasons Since 1967 ({{ filteredSeasons.length }})
+        </h2>
+        <span class="text-muted small">Click any season to view its full roster</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table leafs-table table-hover align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Season</th>
+              <th>Record (PTS)</th>
+              <th>Overall Finish</th>
+              <th>Playoffs</th>
+              <th>Eliminated When &amp; By Who</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let row of filteredSeasons"
+              class="clickable-row"
+              [class.selected-row]="selectedSeason?.seasonId === row.seasonId"
+              (click)="jumpToSeason(row)"
+            >
+              <td class="fw-bold">{{ row.label }}</td>
+              <td>
+                <ng-container *ngIf="row.record; else noRec">
+                  {{ formatRecord(row) }} <span class="text-muted">({{ row.record.pts }} pts)</span>
+                </ng-container>
+                <ng-template #noRec>—</ng-template>
+              </td>
+              <td>
+                <span *ngIf="row.overallRank; else noRankRow" class="fw-semibold">
+                  {{ formatOrdinal(row.overallRank) }} <span class="text-muted fw-normal">/ {{ row.totalTeams }}</span>
+                </span>
+                <ng-template #noRankRow>—</ng-template>
+              </td>
+              <td>
+                <span *ngIf="row.isLockout" class="badge bg-secondary">Lockout</span>
+                <span *ngIf="row.isCurrent" class="badge bg-info text-dark">In Progress</span>
+                <span *ngIf="!row.isLockout && !row.isCurrent && row.madePlayoffs" class="badge badge-made">Made Playoffs</span>
+                <span *ngIf="!row.isLockout && !row.isCurrent && !row.madePlayoffs" class="badge badge-missed">Missed</span>
+              </td>
+              <td>
+                <ng-container *ngIf="row.eliminatedBy; else noElimRow">
+                  <span class="fw-semibold">{{ row.eliminatedRound }}</span>
+                  <span class="text-muted"> vs {{ row.eliminatedBy }} ({{ row.seriesScore }})</span>
+                </ng-container>
+                <ng-template #noElimRow>
+                  <span class="text-muted">{{ row.isLockout ? 'Season cancelled' : row.isCurrent ? 'Season underway' : '—' }}</span>
+                </ng-template>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </ng-container>
+</div>

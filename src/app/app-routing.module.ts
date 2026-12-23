@@ -30,6 +30,7 @@ const routes: Routes = [
   { path: 'admin/add-hall-of-fame', loadComponent: () => import('./pages/admin/add-hall-of-fame/add-hall-of-fame.component').then(m => m.AddHallOfFameComponent) },
   { path: '3d-printing', loadComponent: () => import('./pages/printing/printing.component').then(m => m.PrintingComponent) },
   { path: 'printing', redirectTo: '3d-printing' },
+  { path: 'maple-leafs', loadComponent: () => import('./pages/maple-leafs/maple-leafs.component').then(m => m.MapleLeafsComponent) },
   { path: '**', redirectTo: '' }
 ];
 

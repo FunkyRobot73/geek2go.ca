@@ -1,0 +1,490 @@
+.leafs-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  color: var(--chess-text);
+}
+
+.text-leafs {
+  color: #3b82f6;
+}
+
+// --- HERO BANNER ---
+.leafs-hero {
+  background: linear-gradient(135deg, #00205b 0%, #00388c 65%, #00143b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 2rem 2.25rem;
+  color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 32, 91, 0.28);
+
+  .hero-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 0.9rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+  }
+
+  .hero-subtitle {
+    color: rgba(255, 255, 255, 0.84);
+    max-width: 720px;
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+  }
+
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+    .stat-pill {
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 0.65rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      min-width: 130px;
+
+      .stat-value {
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1.1;
+        color: #ffffff;
+      }
+
+      .stat-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: rgba(255, 255, 255, 0.75);
+        margin-top: 0.2rem;
+      }
+    }
+  }
+}
+
+// --- PANELS ---
+.controls-panel,
+.search-results-panel,
+.season-spotlight,
+.all-seasons-panel,
+.state-card {
+  background: var(--chess-panel);
+  border: 1px solid var(--chess-border);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+}
+
+// --- SEARCH & CONTROLS ---
+.search-box {
+  position: relative;
+
+  .search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--chess-text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    padding-left: 2.5rem;
+    padding-right: 2.25rem;
+    background: var(--chess-input-bg);
+    border-color: var(--chess-input-border);
+    color: var(--chess-input-text);
+
+    &::placeholder {
+      color: var(--chess-text-muted);
+    }
+
+    &:focus {
+      background: var(--chess-input-bg-focus);
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+      color: var(--chess-input-text);
+    }
+  }
+
+  .btn-clear {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--chess-text-muted);
+    padding: 0.25rem 0.5rem;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--chess-heading-text);
+    }
+  }
+}
+
+.btn-filter {
+  background: var(--chess-input-bg);
+  border: 1px solid var(--chess-border);
+  color: var(--chess-text-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+
+  &:hover {
+    background: var(--chess-card-hover);
+    color: var(--chess-heading-text);
+  }
+
+  &.active {
+    background: #00205b;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+}
+
+.season-select {
+  background: var(--chess-input-bg);
+  border-color: var(--chess-input-border);
+  color: var(--chess-input-text);
+  font-weight: 600;
+
+  &:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+  }
+}
+
+.btn-nav-step {
+  background: var(--chess-btn-dark-bg);
+  border: 1px solid var(--chess-btn-dark-border);
+  color: var(--chess-btn-dark-text);
+  padding: 0.45rem 0.85rem;
+
+  &:hover:not(:disabled) {
+    background: #00205b;
+    border-color: #1d4ed8;
+    color: #ffffff;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+.era-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  .era-pill {
+    background: var(--chess-tag-bg);
+    border: 1px solid var(--chess-border);
+    color: var(--chess-text-muted);
+    border-radius: 999px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+
+    &:hover {
+      color: var(--chess-heading-text);
+      border-color: #3b82f6;
+    }
+
+    &.active {
+      background: #00205b;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+  }
+}
+
+// --- SEASON SPOTLIGHT ---
+.spotlight-header {
+  border-bottom: 1px solid var(--chess-border);
+  padding-bottom: 1rem;
+
+  .season-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #3b82f6;
+    text-transform: uppercase;
+  }
+
+  .season-title {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--chess-heading-text);
+  }
+
+  .season-record {
+    font-size: 0.95rem;
+    color: var(--chess-text-muted);
+
+    strong {
+      color: var(--chess-heading-text);
+    }
+
+    .sep {
+      margin: 0 0.5rem;
+      opacity: 0.5;
+    }
+  }
+
+  .core-count-badge {
+    background: var(--chess-facts-bg);
+    border: 1px solid var(--chess-border);
+    border-radius: 10px;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.85rem;
+    color: var(--chess-text-muted);
+
+    span {
+      font-weight: 800;
+      color: var(--chess-heading-text);
+      margin-right: 0.25rem;
+    }
+  }
+}
+
+// --- PROMINENT 3 OUTCOME CARDS ---
+.outcome-card {
+  background: var(--chess-panel-glass);
+  border: 1px solid var(--chess-border);
+  border-left: 4px solid #3b82f6;
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+
+  .outcome-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--chess-text-muted);
+    margin-bottom: 0.45rem;
+  }
+
+  .outcome-value {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--chess-heading-text);
+    line-height: 1.2;
+
+    .outcome-sub {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--chess-text-muted);
+      margin-left: 0.25rem;
+    }
+
+    &.muted-val {
+      color: var(--chess-text-muted);
+    }
+  }
+
+  .outcome-detail {
+    font-size: 0.88rem;
+    color: var(--chess-text-muted);
+    margin-top: 0.45rem;
+  }
+
+  &.playoff-made {
+    border-left-color: #22c55e;
+    background: rgba(34, 197, 94, 0.07);
+
+    .outcome-value {
+      color: #22c55e;
+    }
+  }
+
+  &.playoff-missed {
+    border-left-color: #ef4444;
+    background: rgba(239, 68, 68, 0.06);
+
+    .outcome-value {
+      color: #f87171;
+    }
+  }
+
+  &.has-elim {
+    border-left-color: #f59e0b;
+    background: rgba(245, 158, 11, 0.07);
+  }
+}
+
+.series-score-pill {
+  display: inline-block;
+  background: var(--chess-facts-bg);
+  border: 1px solid var(--chess-border);
+  border-radius: 6px;
+  padding: 0.05rem 0.45rem;
+  font-weight: 700;
+  color: var(--chess-heading-text);
+}
+
+.series-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--chess-facts-bg);
+  border: 1px solid var(--chess-border);
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+
+  .trail-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--chess-heading-text);
+  }
+
+  .trail-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .trail-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid var(--chess-border);
+    background: var(--chess-panel);
+
+    &.won i {
+      color: #22c55e;
+    }
+
+    &.lost i {
+      color: #ef4444;
+    }
+
+    .round-name {
+      color: var(--chess-text-muted);
+    }
+  }
+}
+
+// --- ROSTER TABLES ---
+.roster-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--chess-heading-text);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+
+  .count-pill {
+    margin-left: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    background: #00205b;
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0.15rem 0.55rem;
+  }
+}
+
+.leafs-table {
+  color: var(--chess-text);
+  --bs-table-bg: transparent;
+  --bs-table-color: var(--chess-text);
+  --bs-table-border-color: var(--chess-border);
+  --bs-table-hover-bg: var(--chess-card-hover);
+  --bs-table-hover-color: var(--chess-heading-text);
+
+  thead th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--chess-text-muted);
+    border-bottom: 2px solid var(--chess-border);
+    font-weight: 700;
+  }
+
+  tbody td {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+}
+
+.jersey-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 26px;
+  padding: 0 0.4rem;
+  border-radius: 6px;
+  background: #00205b;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.btn-leafs-outline {
+  border: 1px solid #3b82f6;
+  color: #3b82f6;
+  background: transparent;
+  font-weight: 600;
+
+  &:hover {
+    background: #00205b;
+    border-color: #00205b;
+    color: #ffffff;
+  }
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 0.35rem;
+
+  &.made {
+    background: #22c55e;
+  }
+  &.missed {
+    background: #ef4444;
+  }
+}
+
+.badge-made {
+  background: rgba(34, 197, 94, 0.18);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.badge-missed {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.clickable-row {
+  cursor: pointer;
+
+  &.selected-row {
+    background: rgba(0, 32, 91, 0.18);
+  }
+}
