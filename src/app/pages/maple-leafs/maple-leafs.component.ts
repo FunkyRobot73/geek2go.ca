@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -96,7 +96,7 @@ export interface PlayerSearchMatch {
   templateUrl: './maple-leafs.component.html',
   styleUrls: ['./maple-leafs.component.scss']
 })
-export class MapleLeafsComponent implements OnInit {
+export class MapleLeafsComponent implements OnInit, OnDestroy {
   loading = true;
   error: string | null = null;
   seasons: LeafsSeason[] = [];
@@ -105,7 +105,20 @@ export class MapleLeafsComponent implements OnInit {
   searchQuery = '';
   selectedEra = 'all';
   playoffFilter: 'all' | 'made' | 'missed' = 'all';
-  spoilerRevealed = false;
+
+  // AI Cup Bye Simulator state
+  simState: 'idle' | 'running' | 'done' = 'idle';
+  simProgress = 0;
+  simStepIndex = 0;
+  simSamples = 0;
+  private simTimer: ReturnType<typeof setInterval> | null = null;
+
+  readonly simMessages = [
+    'Initializing quantum playoff matrix...',
+    'Running 10,000 Monte Carlo series & xG models...',
+    'Calibrating post-1967 curse coefficients...',
+    'Finalizing Stanley Cup Final probability...'
+  ];
 
   readonly eras = [
     { id: 'all', label: 'All Eras' },
@@ -137,6 +150,7 @@ export class MapleLeafsComponent implements OnInit {
           this.seasons[0] ||
           null;
         this.loading = false;
+        this.startAiSimulation();
       },
       error: (err) => {
         console.error('Failed to load Leafs rosters:', err);
@@ -239,17 +253,61 @@ export class MapleLeafsComponent implements OnInit {
     return name.toLowerCase().includes(q);
   }
 
+  ngOnDestroy(): void {
+    this.clearSimTimer();
+  }
+
+  private clearSimTimer(): void {
+    if (this.simTimer !== null) {
+      clearInterval(this.simTimer);
+      this.simTimer = null;
+    }
+  }
+
+  startAiSimulation(): void {
+    this.clearSimTimer();
+    if (!this.selectedSeason?.stanleyCupWinner) {
+      this.simState = 'idle';
+      this.simProgress = 0;
+      return;
+    }
+    this.simState = 'running';
+    this.simProgress = 0;
+    this.simStepIndex = 0;
+    this.simSamples = 0;
+
+    const totalTicks = 36; // ~3.6 seconds at 100ms
+    let tick = 0;
+    this.simTimer = setInterval(() => {
+      tick++;
+      this.simProgress = Math.min(100, Math.round((tick / totalTicks) * 100));
+      this.simSamples = Math.min(10000, Math.round((tick / totalTicks) * 10000));
+      this.simStepIndex = Math.min(
+        this.simMessages.length - 1,
+        Math.floor((tick / totalTicks) * this.simMessages.length)
+      );
+
+      if (tick >= totalTicks) {
+        this.clearSimTimer();
+        this.simProgress = 100;
+        this.simSamples = 10000;
+        this.simState = 'done';
+      }
+    }, 100);
+  }
+
   selectEra(eraId: string): void {
     this.selectedEra = eraId;
     const list = this.filteredSeasons;
     if (list.length > 0 && (!this.selectedSeason || !list.includes(this.selectedSeason))) {
       this.selectedSeason = list[0];
+      this.startAiSimulation();
     }
   }
 
   selectSeason(season: LeafsSeason): void {
     this.selectedSeason = season;
-    this.spoilerRevealed = false;
+    this.startAiSimulation();
   }
 
   jumpToSeason(season: LeafsSeason): void {
@@ -257,7 +315,7 @@ export class MapleLeafsComponent implements OnInit {
     this.selectedEra = 'all';
     this.playoffFilter = 'all';
     this.selectedSeason = season;
-    this.spoilerRevealed = false;
+    this.startAiSimulation();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -268,7 +326,7 @@ export class MapleLeafsComponent implements OnInit {
     const nextIdx = idx + delta;
     if (nextIdx >= 0 && nextIdx < list.length) {
       this.selectedSeason = list[nextIdx];
-      this.spoilerRevealed = false;
+      this.startAiSimulation();
     }
   }
 

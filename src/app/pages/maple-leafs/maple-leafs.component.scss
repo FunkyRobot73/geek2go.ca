@@ -302,62 +302,144 @@
     }
   }
 
-  .cup-bye-box {
+  .cup-winner-pill {
     background: var(--chess-facts-bg);
     border: 1px solid var(--chess-border);
-    border-radius: 12px;
-    padding: 0.65rem 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
+    border-radius: 10px;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.9rem;
+    color: var(--chess-text-muted);
 
-    .cup-winner-line {
-      font-size: 0.9rem;
+    strong {
       color: var(--chess-heading-text);
+    }
+  }
+}
 
-      .cup-label {
-        color: var(--chess-text-muted);
-      }
+// --- AI STANLEY CUP BYE SIMULATOR ---
+.ai-sim-card {
+  background: linear-gradient(135deg, rgba(0, 32, 91, 0.28) 0%, rgba(15, 23, 42, 0.45) 100%);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  border-radius: 14px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 8px 24px rgba(0, 32, 91, 0.18);
+
+  .sim-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: #93c5fd;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    .sim-matchup {
+      font-weight: 600;
+      color: var(--chess-heading-text);
+      letter-spacing: normal;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 0.15rem 0.7rem;
+      font-size: 0.8rem;
+    }
+  }
+
+  .btn-rerun {
+    background: rgba(59, 130, 246, 0.15);
+    border: 1px solid rgba(96, 165, 250, 0.45);
+    color: #93c5fd;
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background: #00205b;
+      color: #ffffff;
     }
 
-    .secret-spoiler-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(0, 32, 91, 0.18);
-      border: 1px dashed rgba(147, 197, 253, 0.45);
-      border-radius: 8px;
-      padding: 0.35rem 0.7rem;
-      font-size: 0.85rem;
-      color: var(--chess-text);
-      cursor: pointer;
-      text-align: left;
-      transition: all 0.2s ease;
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
 
-      .secret-tag {
-        font-size: 0.75rem;
-        font-weight: 700;
-        color: #93c5fd;
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-      }
+  .sim-telemetry {
+    font-size: 0.88rem;
+    color: var(--chess-text);
 
-      .blurred-text {
-        font-weight: 800;
-        color: #f87171;
-        filter: blur(6px);
-        user-select: none;
-        transition: filter 0.25s ease;
-      }
+    .sim-metrics {
+      font-family: monospace;
+      color: #93c5fd;
+    }
+  }
 
-      &:hover .blurred-text,
-      &.revealed .blurred-text {
-        filter: blur(0);
-        user-select: text;
+  .pulse-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #38bdf8;
+    animation: simPulse 0.9s infinite ease-in-out;
+  }
+
+  .sim-progress-track {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    overflow: hidden;
+
+    .sim-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8, #60a5fa);
+      border-radius: 999px;
+      transition: width 0.1s linear;
+    }
+  }
+
+  .sim-result {
+    text-align: center;
+    padding: 0.6rem 0.5rem 0.25rem;
+    animation: simReveal 0.35s ease-out;
+
+    .sim-result-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 999px;
+      padding: 0.2rem 0.8rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .sim-punchline {
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #f87171;
+      text-shadow: 0 2px 16px rgba(239, 68, 68, 0.35);
+      line-height: 1.15;
+    }
+
+    .sim-subline {
+      font-size: 0.95rem;
+      color: var(--chess-text-muted);
+      margin-top: 0.35rem;
+
+      strong {
+        color: var(--chess-heading-text);
       }
     }
   }
+}
+
+@keyframes simPulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes simReveal {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 // --- PROMINENT 3 OUTCOME CARDS ---
