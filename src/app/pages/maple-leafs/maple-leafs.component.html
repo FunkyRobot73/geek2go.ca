@@ -289,11 +289,14 @@
         <!-- REVEALED PUNCHLINE -->
         <div *ngIf="simState === 'done'" class="sim-result">
           <div class="sim-result-badge">
-            <i class="fa-solid fa-bolt me-1"></i>10,000 SIMULATIONS COMPLETE • 100.0% PROBABILITY
+            <i class="fa-solid fa-bolt me-1"></i>{{ simLossCount | number }} / 10,000 SIMULATIONS • 99.9% PROBABILITY
           </div>
           <div class="sim-punchline">LEAFS LOSE IN 4 STRAIGHT.</div>
           <div class="sim-subline">
             Even with an automatic bye to the Final, <strong>{{ s.stanleyCupWinner }}</strong> sweep Toronto 4–0.
+          </div>
+          <div class="sim-excuse" *ngIf="simExcuse">
+            <i class="fa-solid fa-quote-left me-2"></i>{{ simExcuse }}
           </div>
         </div>
       </div>

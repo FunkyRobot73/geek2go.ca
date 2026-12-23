@@ -111,6 +111,8 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
   simProgress = 0;
   simStepIndex = 0;
   simSamples = 0;
+  simLossCount = 9990;
+  simExcuse = '';
   private simTimer: ReturnType<typeof setInterval> | null = null;
 
   readonly simMessages = [
@@ -269,6 +271,50 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
     this.simProgress = 0;
     this.simStepIndex = 0;
     this.simSamples = 0;
+    this.simExcuse = '';
+  }
+
+  private generateSimExcuse(season: LeafsSeason): string {
+    const candidates: Array<{ name: string; role: 'F' | 'D' | 'G' }> = [
+      ...season.forwards.slice(0, 3).map(p => ({ name: p.name, role: 'F' as const })),
+      ...season.defensemen.slice(0, 2).map(p => ({ name: p.name, role: 'D' as const })),
+      ...season.goalies.slice(0, 1).map(p => ({ name: p.name, role: 'G' as const })),
+    ];
+
+    if (candidates.length === 0) {
+      return 'The team bus got stuck in traffic on the Gardiner Expressway before Game 4.';
+    }
+
+    const pick = candidates[Math.floor(Math.random() * candidates.length)];
+
+    const skaterLines = [
+      `${pick.name} scored on his own net in Game 4.`,
+      `${pick.name} ate too many sausages before the game.`,
+      `${pick.name} forgot to take his skate guards off for the opening faceoff.`,
+      `${pick.name} got a 5-minute major for arguing with the Zamboni driver.`,
+      `${pick.name} got trapped in the penalty box after the door jammed.`,
+    ];
+
+    const defenseLines = [
+      `${pick.name} fired a clearing attempt straight into his own net in Game 4.`,
+      `${pick.name} pinched at the blue line and didn't skate back until Tuesday.`,
+      `${pick.name} ate too many pre-game sausages and pulled a hamstring.`,
+      `${pick.name} broke his stick on a routine pass and tried defending with a glove.`,
+    ];
+
+    const goalieLines = [
+      `${pick.name} had a hole in his pads all series.`,
+      `${pick.name} blinked right as a dump-in crossed the red line in Game 4.`,
+      `${pick.name} ate too many sausages before warmups and couldn't drop into the butterfly.`,
+      `${pick.name} skated to the wrong bench during a delayed penalty.`,
+    ];
+
+    const pool =
+      pick.role === 'G' ? goalieLines :
+      pick.role === 'D' ? defenseLines :
+      skaterLines;
+
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   startAiSimulation(): void {
@@ -277,10 +323,12 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
       this.resetSimulation();
       return;
     }
+    const seasonSnapshot = this.selectedSeason;
     this.simState = 'running';
     this.simProgress = 0;
     this.simStepIndex = 0;
     this.simSamples = 0;
+    this.simExcuse = '';
 
     const totalTicks = 70; // 7.0 seconds at 100ms
     let tick = 0;
@@ -297,6 +345,8 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
         this.clearSimTimer();
         this.simProgress = 100;
         this.simSamples = 10000;
+        this.simLossCount = Math.floor(Math.random() * (9998 - 9800 + 1)) + 9800;
+        this.simExcuse = this.generateSimExcuse(seasonSnapshot);
         this.simState = 'done';
       }
     }, 100);
