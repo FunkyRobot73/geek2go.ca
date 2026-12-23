@@ -2,32 +2,41 @@
 
   <!-- HERO BANNER -->
   <section class="leafs-hero mb-4">
-    <div class="hero-inner">
-      <div class="hero-badge">
-        <i class="fa-solid fa-leaf me-2"></i>TORONTO MAPLE LEAFS ARCHIVE
-      </div>
-      <h1 class="hero-title">Toronto Maple Leafs Since '67</h1>
-      <p class="hero-subtitle">
-        Every season since the 1967 Stanley Cup — overall NHL finish, playoff fate, who eliminated Toronto, and the core roster (10+ games played).
-      </p>
+    <div class="hero-layout">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <i class="fa-solid fa-leaf me-2"></i>TORONTO MAPLE LEAFS ARCHIVE
+        </div>
+        <h1 class="hero-title">Toronto Maple Leafs Since '67</h1>
+        <p class="hero-subtitle">
+          Every season since the 1967 Stanley Cup — overall NHL finish, playoff fate, who eliminated Toronto, and the core roster (10+ games played).
+        </p>
 
-      <div class="hero-stats" *ngIf="!loading && !error">
-        <div class="stat-pill">
-          <span class="stat-value">{{ yearsSinceCup }}</span>
-          <span class="stat-label">Years Since '67</span>
+        <div class="hero-stats" *ngIf="!loading && !error">
+          <div class="stat-pill">
+            <span class="stat-value">{{ yearsSinceCup }}</span>
+            <span class="stat-label">Years Since '67</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value">{{ seasons.length }}</span>
+            <span class="stat-label">Seasons Listed</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value">{{ playoffAppearances }}</span>
+            <span class="stat-label">Made Playoffs</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-value">{{ missedPlayoffsCount }}</span>
+            <span class="stat-label">Missed Playoffs</span>
+          </div>
         </div>
-        <div class="stat-pill">
-          <span class="stat-value">{{ seasons.length }}</span>
-          <span class="stat-label">Seasons Listed</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-value">{{ playoffAppearances }}</span>
-          <span class="stat-label">Made Playoffs</span>
-        </div>
-        <div class="stat-pill">
-          <span class="stat-value">{{ missedPlayoffsCount }}</span>
-          <span class="stat-label">Missed Playoffs</span>
-        </div>
+      </div>
+
+      <div class="hero-question-box">
+        <span class="question-kicker"><i class="fa-solid fa-circle-question me-2"></i>THE '67 HYPOTHETICAL</span>
+        <p class="hero-question">
+          What if the Leafs had an automatic bye to the final round of the Stanley Cup Playoffs??
+        </p>
       </div>
     </div>
   </section>
@@ -200,6 +209,28 @@
             <span>{{ s.record.gp }} GP ({{ s.record.gf }} GF / {{ s.record.ga }} GA)</span>
           </div>
         </div>
+
+        <div class="cup-bye-box" *ngIf="s.stanleyCupWinner">
+          <div class="cup-winner-line">
+            <i class="fa-solid fa-trophy text-warning me-2"></i>
+            <span class="cup-label">Stanley Cup Winner:</span>
+            <strong class="ms-1">{{ s.stanleyCupWinner }}</strong>
+          </div>
+          <button
+            type="button"
+            class="secret-spoiler-btn"
+            [class.revealed]="spoilerRevealed"
+            (click)="spoilerRevealed = !spoilerRevealed"
+            title="Click to reveal how the bye series ended"
+          >
+            <span class="secret-tag">
+              <i class="fa-solid" [class.fa-eye-slash]="!spoilerRevealed" [class.fa-eye]="spoilerRevealed"></i>
+              {{ spoilerRevealed ? 'Outcome:' : 'Secret Outcome (click to reveal):' }}
+            </span>
+            <span class="blurred-text">Leafs Lose in 4 straight.</span>
+          </button>
+        </div>
+
         <div class="core-count-badge" *ngIf="!s.isLockout">
           <span>{{ s.forwards.length + s.defensemen.length + s.goalies.length }}</span> Core Players (10+ GP)
         </div>

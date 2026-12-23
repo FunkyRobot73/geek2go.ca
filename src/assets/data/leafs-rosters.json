@@ -262,7 +262,8 @@
           "svPct": 0.883,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": null
     },
     {
       "seasonId": 20252026,
@@ -587,7 +588,8 @@
           "svPct": 0.914,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Carolina Hurricanes"
     },
     {
       "seasonId": 20242025,
@@ -916,7 +918,8 @@
           "svPct": 0.926,
           "so": 4
         }
-      ]
+      ],
+      "stanleyCupWinner": "Florida Panthers"
     },
     {
       "seasonId": 20232024,
@@ -1250,7 +1253,8 @@
           "svPct": 0.902,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Florida Panthers"
     },
     {
       "seasonId": 20222023,
@@ -1642,7 +1646,8 @@
           "svPct": 0.898,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Vegas Golden Knights"
     },
     {
       "seasonId": 20212022,
@@ -1976,7 +1981,8 @@
           "svPct": 0.888,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Colorado Avalanche"
     },
     {
       "seasonId": 20202021,
@@ -2267,7 +2273,8 @@
           "svPct": 0.921,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Tampa Bay Lightning"
     },
     {
       "seasonId": 20192020,
@@ -2598,7 +2605,8 @@
           "svPct": 0.886,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Tampa Bay Lightning"
     },
     {
       "seasonId": 20182019,
@@ -2909,7 +2917,8 @@
           "svPct": 0.902,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "St. Louis Blues"
     },
     {
       "seasonId": 20172018,
@@ -3210,7 +3219,8 @@
           "svPct": 0.934,
           "so": 3
         }
-      ]
+      ],
+      "stanleyCupWinner": "Washington Capitals"
     },
     {
       "seasonId": 20162017,
@@ -3511,7 +3521,8 @@
           "svPct": 0.914,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Pittsburgh Penguins"
     },
     {
       "seasonId": 20152016,
@@ -3916,7 +3927,8 @@
           "svPct": 0.893,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Pittsburgh Penguins"
     },
     {
       "seasonId": 20142015,
@@ -4248,7 +4260,8 @@
           "svPct": 0.907,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Chicago Blackhawks"
     },
     {
       "seasonId": 20132014,
@@ -4570,7 +4583,8 @@
           "svPct": 0.911,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Los Angeles Kings"
     },
     {
       "seasonId": 20122013,
@@ -4881,7 +4895,8 @@
           "svPct": 0.915,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Chicago Blackhawks"
     },
     {
       "seasonId": 20112012,
@@ -5226,7 +5241,8 @@
           "svPct": 0.903,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Los Angeles Kings"
     },
     {
       "seasonId": 20102011,
@@ -5561,7 +5577,8 @@
           "svPct": 0.89,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Boston Bruins"
     },
     {
       "seasonId": 20092010,
@@ -5926,7 +5943,8 @@
           "svPct": 0.916,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Chicago Blackhawks"
     },
     {
       "seasonId": 20082009,
@@ -6311,7 +6329,8 @@
           "svPct": 0.905,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Pittsburgh Penguins"
     },
     {
       "seasonId": 20072008,
@@ -6653,7 +6672,8 @@
           "svPct": 0.876,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Detroit Red Wings"
     },
     {
       "seasonId": 20062007,
@@ -6985,7 +7005,8 @@
           "svPct": 0.876,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Anaheim Ducks"
     },
     {
       "seasonId": 20052006,
@@ -7320,7 +7341,8 @@
           "svPct": 0.924,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Carolina Hurricanes"
     },
     {
       "seasonId": 20042005,
@@ -7344,7 +7366,8 @@
       "seriesLog": [],
       "forwards": [],
       "defensemen": [],
-      "goalies": []
+      "goalies": [],
+      "stanleyCupWinner": null
     },
     {
       "seasonId": 20032004,
@@ -7696,7 +7719,8 @@
           "svPct": 0.894,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Tampa Bay Lightning"
     },
     {
       "seasonId": 20022003,
@@ -8007,7 +8031,8 @@
           "svPct": 0.896,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "New Jersey Devils"
     },
     {
       "seasonId": 20012002,
@@ -8334,7 +8359,8 @@
           "svPct": 0.894,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Detroit Red Wings"
     },
     {
       "seasonId": 20002001,
@@ -8673,7 +8699,8 @@
           "svPct": 0.885,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Colorado Avalanche"
     },
     {
       "seasonId": 19992000,
@@ -9002,7 +9029,8 @@
           "svPct": 0.888,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "New Jersey Devils"
     },
     {
       "seasonId": 19981999,
@@ -9336,7 +9364,8 @@
           "svPct": 0.91,
           "so": 3
         }
-      ]
+      ],
+      "stanleyCupWinner": "Dallas Stars"
     },
     {
       "seasonId": 19971998,
@@ -9668,7 +9697,8 @@
           "svPct": 0.883,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Detroit Red Wings"
     },
     {
       "seasonId": 19961997,
@@ -10050,7 +10080,8 @@
           "svPct": 0.902,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Detroit Red Wings"
     },
     {
       "seasonId": 19951996,
@@ -10431,7 +10462,8 @@
           "svPct": 0.904,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Colorado Avalanche"
     },
     {
       "seasonId": 19941995,
@@ -10762,7 +10794,8 @@
           "svPct": 0.916,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "New Jersey Devils"
     },
     {
       "seasonId": 19931994,
@@ -11139,7 +11172,8 @@
           "svPct": 0.902,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "New York Rangers"
     },
     {
       "seasonId": 19921993,
@@ -11486,7 +11520,8 @@
           "svPct": 0.895,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19911992,
@@ -11865,7 +11900,8 @@
           "svPct": 0.881,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Pittsburgh Penguins"
     },
     {
       "seasonId": 19901991,
@@ -12287,7 +12323,8 @@
           "svPct": 0.868,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Pittsburgh Penguins"
     },
     {
       "seasonId": 19891990,
@@ -12601,7 +12638,8 @@
           "svPct": 0.871,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Edmonton Oilers"
     },
     {
       "seasonId": 19881989,
@@ -12956,7 +12994,8 @@
           "svPct": 0.86,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Calgary Flames"
     },
     {
       "seasonId": 19871988,
@@ -13297,7 +13336,8 @@
           "svPct": 0.884,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Edmonton Oilers"
     },
     {
       "seasonId": 19861987,
@@ -13656,7 +13696,8 @@
           "svPct": 0.889,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Edmonton Oilers"
     },
     {
       "seasonId": 19851986,
@@ -14018,7 +14059,8 @@
           "svPct": 0.853,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19841985,
@@ -14376,7 +14418,8 @@
           "svPct": 0.824,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Edmonton Oilers"
     },
     {
       "seasonId": 19831984,
@@ -14711,7 +14754,8 @@
           "svPct": 0.849,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Edmonton Oilers"
     },
     {
       "seasonId": 19821983,
@@ -15055,7 +15099,8 @@
           "svPct": 0.85,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "New York Islanders"
     },
     {
       "seasonId": 19811982,
@@ -15417,7 +15462,8 @@
           "svPct": 0.871,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "New York Islanders"
     },
     {
       "seasonId": 19801981,
@@ -15758,7 +15804,8 @@
           "svPct": 0.853,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "New York Islanders"
     },
     {
       "seasonId": 19791980,
@@ -16145,7 +16192,8 @@
           "svPct": 0.858,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "New York Islanders"
     },
     {
       "seasonId": 19781979,
@@ -16444,7 +16492,8 @@
           "svPct": 0.879,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19771978,
@@ -16781,7 +16830,8 @@
           "svPct": 0.882,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19761977,
@@ -17090,7 +17140,8 @@
           "svPct": 0.89,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19751976,
@@ -17379,7 +17430,8 @@
           "svPct": 0.875,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19741975,
@@ -17691,7 +17743,8 @@
           "svPct": 0.891,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Philadelphia Flyers"
     },
     {
       "seasonId": 19731974,
@@ -17995,7 +18048,8 @@
           "svPct": 0.897,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Philadelphia Flyers"
     },
     {
       "seasonId": 19721973,
@@ -18270,7 +18324,8 @@
           "svPct": 0.892,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19711972,
@@ -18551,7 +18606,8 @@
           "svPct": 0.917,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Boston Bruins"
     },
     {
       "seasonId": 19701971,
@@ -18855,7 +18911,8 @@
           "svPct": 0.916,
           "so": 0
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19691970,
@@ -19117,7 +19174,8 @@
           "svPct": 0.91,
           "so": 1
         }
-      ]
+      ],
+      "stanleyCupWinner": "Boston Bruins"
     },
     {
       "seasonId": 19681969,
@@ -19408,7 +19466,8 @@
           "svPct": 0.909,
           "so": 2
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     },
     {
       "seasonId": 19671968,
@@ -19690,7 +19749,8 @@
           "svPct": 0.934,
           "so": 5
         }
-      ]
+      ],
+      "stanleyCupWinner": "Montréal Canadiens"
     }
   ]
 }

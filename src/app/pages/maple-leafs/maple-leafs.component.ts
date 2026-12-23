@@ -67,6 +67,7 @@ export interface LeafsSeason {
   eliminatedByAbbrev: string | null;
   seriesScore: string | null;
   seriesLog: SeriesLogEntry[];
+  stanleyCupWinner?: string | null;
   forwards: SkaterEntry[];
   defensemen: SkaterEntry[];
   goalies: GoalieEntry[];
@@ -104,6 +105,7 @@ export class MapleLeafsComponent implements OnInit {
   searchQuery = '';
   selectedEra = 'all';
   playoffFilter: 'all' | 'made' | 'missed' = 'all';
+  spoilerRevealed = false;
 
   readonly eras = [
     { id: 'all', label: 'All Eras' },
@@ -247,6 +249,7 @@ export class MapleLeafsComponent implements OnInit {
 
   selectSeason(season: LeafsSeason): void {
     this.selectedSeason = season;
+    this.spoilerRevealed = false;
   }
 
   jumpToSeason(season: LeafsSeason): void {
@@ -254,6 +257,7 @@ export class MapleLeafsComponent implements OnInit {
     this.selectedEra = 'all';
     this.playoffFilter = 'all';
     this.selectedSeason = season;
+    this.spoilerRevealed = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -264,6 +268,7 @@ export class MapleLeafsComponent implements OnInit {
     const nextIdx = idx + delta;
     if (nextIdx >= 0 && nextIdx < list.length) {
       this.selectedSeason = list[nextIdx];
+      this.spoilerRevealed = false;
     }
   }
 
