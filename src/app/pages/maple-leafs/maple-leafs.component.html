@@ -230,13 +230,22 @@
             <span class="sim-matchup ms-2">TOR vs. {{ s.stanleyCupWinner }}</span>
           </div>
           <button
+            *ngIf="simState === 'done'"
             type="button"
             class="btn btn-sm btn-rerun"
             (click)="startAiSimulation()"
-            [disabled]="simState === 'running'"
           >
-            <i class="fa-solid fa-rotate-right me-1"></i>
-            {{ simState === 'running' ? 'Analyzing...' : 'Re-run AI Odds' }}
+            <i class="fa-solid fa-rotate-right me-1"></i>Re-run AI Odds
+          </button>
+        </div>
+
+        <!-- IDLE STATE (CLICK TO RUN) -->
+        <div *ngIf="simState === 'idle'" class="sim-idle text-center py-2">
+          <p class="sim-idle-desc mb-3">
+            Grant the <strong>{{ s.label }} Toronto Maple Leafs</strong> an automatic bye to the Stanley Cup Final against the <strong>{{ s.stanleyCupWinner }}</strong> and let AI calculate the odds.
+          </p>
+          <button type="button" class="btn btn-simulate" (click)="startAiSimulation()">
+            <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Run AI Final Simulation
           </button>
         </div>
 

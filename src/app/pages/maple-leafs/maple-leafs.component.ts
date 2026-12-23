@@ -150,7 +150,6 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
           this.seasons[0] ||
           null;
         this.loading = false;
-        this.startAiSimulation();
       },
       error: (err) => {
         console.error('Failed to load Leafs rosters:', err);
@@ -264,11 +263,18 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
     }
   }
 
+  resetSimulation(): void {
+    this.clearSimTimer();
+    this.simState = 'idle';
+    this.simProgress = 0;
+    this.simStepIndex = 0;
+    this.simSamples = 0;
+  }
+
   startAiSimulation(): void {
     this.clearSimTimer();
     if (!this.selectedSeason?.stanleyCupWinner) {
-      this.simState = 'idle';
-      this.simProgress = 0;
+      this.resetSimulation();
       return;
     }
     this.simState = 'running';
@@ -276,7 +282,7 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
     this.simStepIndex = 0;
     this.simSamples = 0;
 
-    const totalTicks = 36; // ~3.6 seconds at 100ms
+    const totalTicks = 70; // 7.0 seconds at 100ms
     let tick = 0;
     this.simTimer = setInterval(() => {
       tick++;
@@ -301,13 +307,13 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
     const list = this.filteredSeasons;
     if (list.length > 0 && (!this.selectedSeason || !list.includes(this.selectedSeason))) {
       this.selectedSeason = list[0];
-      this.startAiSimulation();
+      this.resetSimulation();
     }
   }
 
   selectSeason(season: LeafsSeason): void {
     this.selectedSeason = season;
-    this.startAiSimulation();
+    this.resetSimulation();
   }
 
   jumpToSeason(season: LeafsSeason): void {
@@ -315,7 +321,7 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
     this.selectedEra = 'all';
     this.playoffFilter = 'all';
     this.selectedSeason = season;
-    this.startAiSimulation();
+    this.resetSimulation();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -326,7 +332,7 @@ export class MapleLeafsComponent implements OnInit, OnDestroy {
     const nextIdx = idx + delta;
     if (nextIdx >= 0 && nextIdx < list.length) {
       this.selectedSeason = list[nextIdx];
-      this.startAiSimulation();
+      this.resetSimulation();
     }
   }
 
