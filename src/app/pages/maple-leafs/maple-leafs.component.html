@@ -240,13 +240,26 @@
         </div>
 
         <!-- IDLE STATE (CLICK TO RUN) -->
-        <div *ngIf="simState === 'idle'" class="sim-idle text-center py-2">
-          <p class="sim-idle-desc mb-3">
-            Grant the <strong>{{ s.label }} Toronto Maple Leafs</strong> an automatic bye to the Stanley Cup Final against the <strong>{{ s.stanleyCupWinner }}</strong> and let AI calculate the odds.
-          </p>
-          <button type="button" class="btn btn-simulate" (click)="startAiSimulation()">
-            <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Run AI Final Simulation
-          </button>
+        <div *ngIf="simState === 'idle'" class="sim-idle-layout py-2">
+          <div class="sim-idle-copy">
+            <p class="sim-idle-desc mb-0">
+              Grant the <strong>{{ s.label }} Toronto Maple Leafs</strong> an automatic bye to the Stanley Cup Final against the <strong>{{ s.stanleyCupWinner }}</strong> and let AI calculate the odds.
+            </p>
+          </div>
+          <div class="sim-idle-action">
+            <button
+              type="button"
+              class="btn-puck-simulate"
+              (click)="startAiSimulation()"
+              aria-label="Run AI Final Simulation"
+            >
+              <span class="puck-face">
+                <i class="fa-solid fa-wand-magic-sparkles puck-icon"></i>
+                <span class="puck-label">RUN AI</span>
+                <span class="puck-sub">SIMULATE</span>
+              </span>
+            </button>
+          </div>
         </div>
 
         <!-- RUNNING STATE -->
